@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#09090f">
+<title>GBTI™ 游戏人格测试</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090f;--s1:#111118;--s2:#17171f;--s3:#1d1d27;
+  --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);
+  --t1:#edeaff;--t2:rgba(237,234,255,0.54);--t3:rgba(237,234,255,0.27);
+  --pu:#8b7cf8;--pu2:#6c57e8;--pug:rgba(139,124,248,0.11);
+  --cy:#38c9ae;--am:#f0b429;--co:#ff6555;--gr:#47e094;
+  --r:14px;--r2:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100vh;background:var(--bg);color:var(--t1);font-family:'Noto Sans SC',sans-serif;font-size:16px;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;opacity:.35;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+.o1{width:480px;height:480px;background:radial-gradient(circle,rgba(108,87,232,.22),transparent 70%);top:-150px;right:-130px}
+.o2{width:340px;height:340px;background:radial-gradient(circle,rgba(56,201,174,.13),transparent 70%);bottom:80px;left:-90px}
+.screen{display:none;min-height:100vh;position:relative;z-index:1;flex-direction:column}
+.screen.active{display:flex;animation:fadeUp .28s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── INTRO ── */
+#s0{justify-content:space-between}
+.iw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem 2rem}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.logo{width:76px;height:76px;background:linear-gradient(140deg,var(--pu2),var(--cy));border-radius:22px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;margin-bottom:2rem;box-shadow:0 0 50px rgba(108,87,232,.35);animation:fl 4s ease-in-out infinite}
+.eyebrow{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--pu);margin-bottom:.8rem}
+.ititle{font-family:'Syne',sans-serif;font-size:clamp(30px,8vw,46px);font-weight:800;line-height:1.1;background:linear-gradient(140deg,var(--t1) 35%,var(--pu));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.8rem}
+.isub{font-size:14px;color:var(--t2);line-height:1.75;max-width:280px}
+.stats{display:flex;gap:2rem;margin-top:2.5rem}
+.sn{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--t1)}
+.sl{font-size:11px;color:var(--t3);margin-top:2px}
+.ifoot{padding:2rem}
+.bigbtn{width:100%;padding:17px;background:linear-gradient(135deg,var(--pu2),#9b87ff);border:none;border-radius:var(--r);color:#fff;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.02em;box-shadow:0 4px 32px rgba(108,87,232,.45);transition:transform .15s,box-shadow .15s}
+.bigbtn:active{transform:scale(.97);box-shadow:0 2px 16px rgba(108,87,232,.3)}
+
+/* ── STEP SHELL ── */
+.shead{padding:1.1rem 1.4rem 0;position:sticky;top:0;background:rgba(9,9,15,.93);backdrop-filter:blur(14px);z-index:20;border-bottom:1px solid var(--bd)}
+.snav{display:flex;align-items:center;gap:11px;margin-bottom:.9rem}
+.back{width:34px;height:34px;border-radius:9px;background:var(--s2);border:1px solid var(--bd);color:var(--t1);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.back:active{background:var(--s3)}
+.pw{flex:1}
+.plbl{font-size:10px;color:var(--t3);margin-bottom:5px;letter-spacing:.06em}
+.ptr{height:2px;background:var(--s3);border-radius:2px}
+.pf{height:100%;background:linear-gradient(90deg,var(--pu2),var(--cy));border-radius:2px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+.sbody{flex:1;padding:1.4rem;overflow-y:auto;padding-bottom:110px}
+.stitle{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;line-height:1.3;margin-bottom:.35rem}
+.shint{font-size:13px;color:var(--t2);margin-bottom:1.4rem;line-height:1.6}
+.sfoot{position:fixed;bottom:0;left:0;right:0;padding:1rem 1.4rem 1.2rem;background:linear-gradient(to top,rgba(9,9,15,1) 55%,transparent);z-index:20}
+.nbtn{width:100%;padding:15px;background:linear-gradient(135deg,var(--pu2),#9b87ff);border:none;border-radius:var(--r);color:#fff;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 24px rgba(108,87,232,.38);transition:transform .15s,opacity .2s}
+.nbtn:disabled{opacity:.28;cursor:default;box-shadow:none}
+.nbtn:not(:disabled):active{transform:scale(.97)}
+
+/* ── ERA ── */
+.era-list{display:flex;flex-direction:column;gap:9px}
+.ecard{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:13px 15px;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:13px}
+.ecard:active{transform:scale(.98)}
+.ecard.sel{border-color:var(--pu);background:var(--pug)}
+.eem{font-size:26px;line-height:1;flex-shrink:0}
+.en{font-size:14px;font-weight:500;color:var(--t1);margin-bottom:2px}
+.es{font-size:11px;color:var(--t2)}
+.eck{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--bd2);margin-left:auto;flex-shrink:0;transition:all .18s;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent}
+.ecard.sel .eck{background:var(--pu);border-color:var(--pu);color:#fff}
+
+/* ── PLATFORM ── */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcard{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:1rem;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.pcard::before{content:'';position:absolute;inset:0;background:var(--gc,transparent);opacity:0;transition:opacity .2s}
+.pcard.sel{border-color:var(--cc);border-width:1.5px}
+.pcard.sel::before{opacity:1}
+.pck{position:absolute;top:9px;right:9px;width:18px;height:18px;border-radius:50%;background:var(--cc);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;opacity:0;transform:scale(.4);transition:all .2s}
+.pcard.sel .pck{opacity:1;transform:scale(1)}
+.pico{font-size:26px;margin-bottom:7px;display:block;line-height:1}
+.pnm{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.pds{font-size:11px;color:var(--t2);margin-bottom:7px;line-height:1.4}
+.pex{display:flex;flex-wrap:wrap;gap:3px}
+.pe{font-size:10px;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.05);color:var(--t3)}
+
+/* ── QUIZ ── */
+/* big progress bar at very top */
+.bigprog{height:3px;background:var(--s3);position:relative;overflow:hidden}
+.bigprogf{height:100%;background:linear-gradient(90deg,var(--pu2),var(--cy));transition:width .4s cubic-bezier(.4,0,.2,1)}
+.qno{display:flex;align-items:center;gap:8px;margin-bottom:1rem}
+.qno-num{font-size:11px;color:var(--t3);letter-spacing:.06em}
+.scene-tag{font-size:10px;padding:2px 8px;border-radius:6px;background:var(--s3);color:var(--t3);border:0.5px solid var(--bd2)}
+.qtxt{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;line-height:1.45;margin-bottom:1.3rem}
+.qscene{font-size:12px;color:var(--t3);padding:7px 10px;background:var(--s2);border-radius:8px;margin-bottom:1.2rem;line-height:1.5;border-left:2px solid var(--pu2)}
+.qopts{display:flex;flex-direction:column;gap:9px}
+.qopt{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:13px 14px;cursor:pointer;transition:all .18s;display:flex;align-items:flex-start;gap:11px}
+.qopt:active{transform:scale(.985)}
+.qopt.sel{border-color:var(--pu);background:var(--pug)}
+.qopt.solo{border-style:dashed;border-color:var(--bd2)}
+.qopt.solo.sel{border-style:solid}
+.ok{width:24px;height:24px;border-radius:7px;background:var(--s2);border:1px solid var(--bd);font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--t3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.qopt.sel .ok{background:var(--pu);border-color:var(--pu);color:#fff}
+.ot{font-size:13px;color:var(--t2);line-height:1.55;transition:color .18s;padding-top:2px}
+.qopt.sel .ot{color:var(--t1)}
+
+/* scene group header */
+.grp-banner{display:flex;align-items:center;gap:9px;padding:10px 14px;background:var(--s2);border-radius:var(--r2);margin-bottom:1.2rem;border:0.5px solid var(--bd)}
+.grp-ico{font-size:20px;line-height:1}
+.grp-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--t1)}
+.grp-sub{font-size:11px;color:var(--t3)}
+
+/* ── RESULT ── */
+#sr{padding:0}
+.rhero{padding:3rem 1.5rem 2rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(108,87,232,.18) 0%,transparent 65%)}
+@keyframes pop{from{transform:scale(.4) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.rico{font-size:62px;display:block;margin-bottom:1rem;animation:pop .5s cubic-bezier(.175,.885,.32,1.275)}
+.rcode{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:.22em;color:var(--pu);margin-bottom:.4rem}
+.rname{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;line-height:1.1;background:linear-gradient(135deg,var(--t1) 25%,var(--pu));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.9rem}
+.rdesc{font-size:13px;color:var(--t2);line-height:1.75;max-width:310px;margin:0 auto}
+.rtraits{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:1.4rem}
+.rt{padding:4px 11px;border-radius:18px;background:rgba(139,124,248,.1);border:1px solid rgba(139,124,248,.22);font-size:11px;color:var(--pu)}
+.rbody{padding:0 1.4rem 7rem}
+.rsec{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:1.1rem 1.2rem;margin-bottom:10px}
+.rst{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--t3);letter-spacing:.1em;margin-bottom:.9rem;text-transform:uppercase}
+.drow{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.da,.db{font-size:11px;color:var(--t2);width:32px;flex-shrink:0}
+.da{text-align:right}
+.dtr{flex:1;height:5px;background:var(--s3);border-radius:3px;overflow:hidden;display:flex}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 11px;border-radius:20px;background:var(--s2);border:1px solid var(--bd);color:var(--t1);margin:0 6px 6px 0}
+.recs{display:flex;flex-direction:column;gap:8px}
+.rec{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--s2);border-radius:var(--r2);border:0.5px solid var(--bd)}
+.rec-ico{font-size:22px;flex-shrink:0}
+.rec-name{font-size:13px;font-weight:500;color:var(--t1)}
+.rec-why{font-size:11px;color:var(--t3);margin-top:1px}
+.strip{background:linear-gradient(135deg,rgba(108,87,232,.12),rgba(56,201,174,.08));border:1px solid rgba(139,124,248,.18);border-radius:var(--r);padding:1rem;margin-bottom:10px;text-align:center}
+.strip p{font-size:13px;color:var(--t2);line-height:1.6}
+.strip strong{color:var(--pu)}
+.ract{position:fixed;bottom:0;left:0;right:0;padding:1rem 1.4rem 1.2rem;background:linear-gradient(to top,rgba(9,9,15,1) 55%,transparent);display:flex;gap:9px;z-index:20}
+.abtn{flex:1;padding:14px;border-radius:var(--r);border:1px solid var(--bd);background:var(--s1);color:var(--t1);font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+.abtn:active{background:var(--s2)}
+.abtn.pri{background:linear-gradient(135deg,var(--pu2),#9b87ff);border-color:transparent;box-shadow:0 4px 20px rgba(108,87,232,.38)}
+.abtn.pri:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+
+<!-- INTRO -->
+<div id="s0" class="screen active">
+  <div class="iw">
+    <div class="logo">GB</div>
+    <div class="eyebrow">Gamer Brain Type Indicator</div>
+    <h1 class="ititle">你是哪种<br>游戏人格？</h1>
+    <p class="isub">基于真实玩游戏习惯，揭示你的隐藏玩家类型</p>
+    <div class="stats">
+      <div><div class="sn">12</div><div class="sl">人格类型</div></div>
+      <div><div class="sn">30</div><div class="sl">道题目</div></div>
+      <div><div class="sn">5</div><div class="sl">分钟</div></div>
+    </div>
+  </div>
+  <div class="ifoot"><button class="bigbtn" onclick="go('s_era')">开始测试 →</button></div>
+</div>
+
+<!-- ERA -->
+<div id="s_era" class="screen">
+  <div class="shead">
+    <div class="snav">
+      <button class="back" onclick="go('s0')">‹</button>
+      <div class="pw">
+        <div class="plbl">第 1 步 · 入坑年代</div>
+        <div class="ptr"><div class="pf" style="width:5%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">你是哪个年代<br>入坑的？</div>
+    <div class="shint">选一个最接近你开始认真玩游戏的时期</div>
+    <div class="era-list" id="era-list"></div>
+  </div>
+  <div class="sfoot"><button class="nbtn" id="btn-era" disabled onclick="go('s_plat')">下一步 →</button></div>
+</div>
+
+<!-- PLATFORM -->
+<div id="s_plat" class="screen">
+  <div class="shead">
+    <div class="snav">
+      <button class="back" onclick="go('s_era')">‹</button>
+      <div class="pw">
+        <div class="plbl">第 2 步 · 游戏平台</div>
+        <div class="ptr"><div class="pf" style="width:12%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">你主要在哪里开荒？</div>
+    <div class="shint">可多选，选你经常用的</div>
+    <div class="pgrid" id="plat-grid"></div>
+  </div>
+  <div class="sfoot"><button class="nbtn" onclick="startQuiz()">下一步 →</button></div>
+</div>
+
+<!-- QUIZ -->
+<div id="s_quiz" class="screen">
+  <div class="bigprog"><div class="bigprogf" id="bigprog" style="width:12%"></div></div>
+  <div class="shead" style="border-bottom:none">
+    <div class="snav">
+      <button class="back" id="qback">‹</button>
+      <div class="pw">
+        <div class="plbl" id="qlbl">第 3 步 · 问题 1 / 28</div>
+        <div class="ptr"><div class="pf" id="qpf" style="width:12%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sbody" id="qbody"></div>
+  <div class="sfoot"><button class="nbtn" id="qnext" disabled onclick="nextQ()">下一题 →</button></div>
+</div>
+
+<!-- RESULT -->
+<div id="sr" class="screen">
+  <div class="rhero" id="rhero"></div>
+  <div class="rbody" id="rbody"></div>
+  <div class="ract">
+    <button class="abtn" onclick="restart()">再测一次</button>
+    <button class="abtn pri" onclick="shareResult()">分享结果 ↗</button>
+  </div>
+</div>
+
+<script>
+const ERAS=[
+  {id:'retro',em:'🕹️',name:'红白机 / 街机厅时代',sub:'小霸王、FC、街机（2000年前）'},
+  {id:'wangba',em:'💿',name:'网吧 / 传奇 / 魔兽时代',sub:'局域网、暗黑、WOW（2000–2010）'},
+  {id:'lol',em:'📱',name:'LOL / 手游刚起来那几年',sub:'英雄联盟、第一批手游（2010–2017）'},
+  {id:'genshin',em:'🌸',name:'原神 / 王者 / 短视频带入坑',sub:'近几年才认真开始玩（2018至今）'},
+];
+const PLATS=[
+  {id:'mobile',ico:'📱',nm:'手游',ds:'上厕所/等地铁/躺床上刷',ex:['原神','王者荣耀','明日方舟'],cc:'#38c9ae',gc:'rgba(56,201,174,.06)',tags:{E:2,S:1,C:1}},
+  {id:'pc',ico:'🖥️',nm:'PC / 电脑',ds:'坐在椅子上才叫玩游戏',ex:['Steam','LOL','CS2'],cc:'#8b7cf8',gc:'rgba(139,124,248,.06)',tags:{A:1,M:2,D:1}},
+  {id:'console',ico:'🕹️',nm:'主机',ds:'PS / Xbox / Switch',ex:['艾尔登法环','塞尔达','FF'],cc:'#f0b429',gc:'rgba(240,180,41,.06)',tags:{N:2,A:1,L:1}},
+  {id:'wechat',ico:'💬',nm:'微信小游戏',ds:'摸鱼神器，随开随关',ex:['羊了个羊','消消乐'],cc:'#47e094',gc:'rgba(71,224,148,.06)',tags:{E:2,S:2,C:1}},
+];
+
+// Groups for banner display
+const GROUPS=[
+  {id:'g1',ico:'🎮',name:'上手习惯',sub:'Q1–Q4'},
+  {id:'g2',ico:'⚔️',name:'战斗风格',sub:'Q5–Q8'},
+  {id:'g3',ico:'🤝',name:'社交行为',sub:'Q9–Q12'},
+  {id:'g4',ico:'📖',name:'内容消费',sub:'Q13–Q17'},
+  {id:'g5',ico:'💰',name:'氪金&外观',sub:'Q18–Q21'},
+  {id:'g6',ico:'🏆',name:'成就心理',sub:'Q22–Q25'},
+  {id:'g7',ico:'😤',name:'挫折反应',sub:'Q26–Q28'},
+];
+
+// S/L A/E N/M C/D
+const QS=[
+  // G1 上手习惯
+  {g:0,scene:'新游戏刚装好，进度条跑完',txt:'你第一件事是——',opts:[
+    {t:'直接开玩，教程能跳就跳，死了再说',sc:{A:2}},
+    {t:'先去搜攻略看完再进，有备无患',sc:{M:2}},
+    {t:'截图发群里"这游戏装好了！"先预热',sc:{C:2}},
+    {t:'把键位、画质、设置全调顺手再开始',sc:{M:1,D:1}},
+  ]},
+  {g:0,scene:'新手引导 / 教程出现',txt:'面对新手教程，你——',opts:[
+    {t:'跳过！边打边学',sc:{A:2}},
+    {t:'认认真真看完，生怕漏掉什么机制',sc:{M:2}},
+    {t:'扫一眼，大概明白就行',sc:{E:1}},
+    {t:'截图记录关键信息，回头翻',sc:{M:1,D:1}},
+  ]},
+  {g:0,scene:'玩了半小时，难度超出预期',txt:'比想象难很多，你的反应是——',opts:[
+    {t:'来劲了！越难越想攻克',sc:{A:2}},
+    {t:'去查有没有调低难度的办法',sc:{M:1,E:1}},
+    {t:'直接调低难度，我来享受剧情的',sc:{N:2}},
+    {t:'放一放，换个心情再回来',sc:{E:2}},
+  ]},
+  {g:0,scene:'玩了两小时，游戏正式展开',txt:'你对这游戏最感兴趣的是——',opts:[
+    {t:'数值系统、Build 搭配，越复杂越好',sc:{M:2}},
+    {t:'剧情和世界观，NPC 背后的故事',sc:{N:2}},
+    {t:'和朋友一起联机玩的部分',sc:{S:2}},
+    {t:'外观系统、捏脸、换装',sc:{C:2}},
+  ]},
+  // G2 战斗风格
+  {g:1,scene:'卡了很久的高难 Boss',txt:'你的应对策略是——',opts:[
+    {t:'换完全不同的思路，实验性乱打',sc:{A:2}},
+    {t:'去搜攻略，确认是不是思路出了问题',sc:{M:2}},
+    {t:'照着上次打法再试，慢慢找失误',sc:{E:1,L:1}},
+    {t:'打累了先放一放，改天再说',sc:{E:2},solo:true},
+  ]},
+  {g:1,scene:'PVP 对战 / 竞技模式',txt:'你在 PVP 里是哪种人？',opts:[
+    {t:'全力争胜，认真研究对手套路',sc:{A:2}},
+    {t:'随便玩玩，赢了高兴输了无所谓',sc:{E:2}},
+    {t:'不怎么玩 PVP，更喜欢 PVE / 单机',sc:{L:2},solo:true},
+    {t:'喜欢配合队友，赢靠团队不靠个人',sc:{S:2}},
+  ]},
+  {g:1,scene:'版本更新，你的主力角色被削弱',txt:'你的反应是——',opts:[
+    {t:'立刻研究哪个新配置强，马上换',sc:{M:2,A:1}},
+    {t:'继续用，我喜欢这个角色，强度不是唯一',sc:{N:2}},
+    {t:'发群里吐槽"削得也太狠了吧"',sc:{C:2}},
+    {t:'观望一下，看看大家怎么说',sc:{E:2}},
+  ]},
+  {g:1,scene:'团本 / 副本开荒，队长发了打法',txt:'你看完打法，内心活动是——',opts:[
+    {t:'照着走，出了问题再调整',sc:{S:2}},
+    {t:'表面同意，已经在推演 Plan B',sc:{M:2}},
+    {t:'直接在频道提："这里有个漏洞建议改"',sc:{A:2}},
+    {t:'我基本不打团本，单机为主',sc:{L:2},solo:true},
+  ]},
+  // G3 社交行为
+  {g:2,scene:'朋友卡关了向你求助',txt:'你会怎么帮他？',opts:[
+    {t:'直接带他进游戏，不废话，跟着走',sc:{A:1,L:1}},
+    {t:'甩攻略链接，自己研究去',sc:{M:2}},
+    {t:'认真讲解，分析他为啥在这卡',sc:{N:1,S:1}},
+    {t:'没有一起玩游戏的朋友，帮他搜一下',sc:{L:2},solo:true},
+  ]},
+  {g:2,scene:'好友上线通知弹出',txt:'你的第一反应是——',opts:[
+    {t:'马上发邀请"快来一起玩！"',sc:{S:2}},
+    {t:'看到了，继续自己玩，有需要再说',sc:{L:2}},
+    {t:'先问他玩什么，再决定要不要一起',sc:{E:1,S:1}},
+    {t:'我基本不加好友，单机玩家没这习惯',sc:{L:2},solo:true},
+  ]},
+  {g:2,scene:'你通关了朋友还没玩完的游戏',txt:'你会——',opts:[
+    {t:'主动问他玩到哪了，提醒他别剧透',sc:{S:2}},
+    {t:'等他问，不主动说',sc:{L:2}},
+    {t:'忍不住发"你快玩，后面超好看"',sc:{C:1,S:1}},
+    {t:'发他通关截图"哈哈我先通了"',sc:{C:2}},
+  ]},
+  {g:2,scene:'玩了200小时，朋友说无聊劝你换',txt:'你——',opts:[
+    {t:'有道理，朋友玩什么我就去玩什么',sc:{S:2,E:1}},
+    {t:'还有好多没做完，成就/支线没结束不换',sc:{N:2,A:1}},
+    {t:'不换，天梯没爬完/最优解没刷出来',sc:{A:2}},
+    {t:'我自己决定玩什么，不受别人影响',sc:{L:2,D:1},solo:true},
+  ]},
+  // G4 内容消费
+  {g:3,scene:'游戏里触发了震撼剧情动画',txt:'BGM 渐渐淡出，你——',opts:[
+    {t:'呆坐几分钟缓不过来，情绪被打中了',sc:{N:2,L:1}},
+    {t:'立刻截图发群"快来玩！这段绝了！"',sc:{C:2,S:1}},
+    {t:'去搜这段剧情背景，越挖越停不下来',sc:{N:2,M:1}},
+    {t:'感觉还行，继续往下打，不太波动',sc:{M:1,E:1}},
+  ]},
+  {g:3,scene:'游戏主线结束，结局出现',txt:'你做的第一件事是——',opts:[
+    {t:'查有没有多结局，全部解锁',sc:{N:2,A:1}},
+    {t:'发朋友圈/群晒通关截图',sc:{C:2}},
+    {t:'就此结束，切下一个游戏',sc:{E:2}},
+    {t:'看还有什么成就没解锁，继续刷',sc:{A:2,M:1}},
+  ]},
+  {g:3,scene:'你刷游戏视频/直播的频率',txt:'关于游戏内容消费，你更像——',opts:[
+    {t:'每天刷，直播/视频是游戏体验的一部分',sc:{C:2,S:1}},
+    {t:'卡关了才搜攻略，平时不刷',sc:{M:1,L:1}},
+    {t:'喜欢看剧情向视频，但不看直播',sc:{N:1,L:1}},
+    {t:'基本不刷，全靠自己摸索',sc:{L:2,D:1}},
+  ]},
+  {g:3,scene:'游戏里有大量文字对话/日记/书籍',txt:'你对这些文字的态度是——',opts:[
+    {t:'全部读完，这才是游戏的灵魂',sc:{N:2}},
+    {t:'选择性读，看心情和重要程度',sc:{E:1}},
+    {t:'基本跳过，太影响节奏了',sc:{A:1}},
+    {t:'只看标红的关键情报，其余跳过',sc:{M:1}},
+  ]},
+  {g:3,scene:'新游戏发布，媒体评分出来了',txt:'你会怎么参考评分？',opts:[
+    {t:'高分直接买，低分直接跳过',sc:{M:1,E:1}},
+    {t:'看评论里说的玩法类型和剧情深度',sc:{N:2}},
+    {t:'看朋友圈/群里有没有人在玩',sc:{S:2,C:1}},
+    {t:'自己决定，评分参考意义不大',sc:{L:2}},
+  ]},
+  // G5 氪金&外观
+  {g:4,scene:'新皮肤/角色/DLC 上线',txt:'你钱包的第一反应是——',opts:[
+    {t:'先看强度，不强不买',sc:{M:2}},
+    {t:'好看就买，外观即正义',sc:{C:2}},
+    {t:'等活动送或攒代币，一分不氪',sc:{L:1,D:1}},
+    {t:'先发群讨论，看大家反应再决定',sc:{S:2}},
+  ]},
+  {g:4,scene:'游戏有捏脸/角色外观自定义系统',txt:'你会在上面花多少时间？',opts:[
+    {t:'三小时起步，必须满意才开始游戏',sc:{C:2}},
+    {t:'随便选个预设，不是重点',sc:{A:1}},
+    {t:'调十分钟，差不多好看就行',sc:{E:1}},
+    {t:'没有这系统我更开心，少一件事',sc:{M:1,L:1}},
+  ]},
+  {g:4,scene:'限时活动/限定皮肤倒计时24小时',txt:'你的应对是——',opts:[
+    {t:'熬夜也要拿，限定就是限定',sc:{A:2,C:1}},
+    {t:'算了，下次还有，不值得为此熬夜',sc:{E:2}},
+    {t:'看有没有朋友一起肝，一个人不想搞',sc:{S:2}},
+    {t:'先算还差多少材料，值不值得冲',sc:{M:2}},
+  ]},
+  {g:4,scene:'游戏截图/录屏',txt:'你截图/录屏的主要目的是——',opts:[
+    {t:'发出去，分享给朋友或社交媒体',sc:{C:2,S:1}},
+    {t:'存档，留给自己翻看的私人记忆',sc:{D:2,L:1}},
+    {t:'留证据，记录 bug 或高光操作',sc:{M:1}},
+    {t:'我基本不截图',sc:{L:1,D:1}},
+  ]},
+  // G6 成就心理
+  {g:5,scene:'主线通关，地图上还有大量支线',txt:'你会——',opts:[
+    {t:'全做完，地图必须干净，强迫症',sc:{N:2,A:1}},
+    {t:'查有没有好装备/隐藏成就，值就做',sc:{M:2}},
+    {t:'主线过了就算，切下一个游戏',sc:{E:2}},
+    {t:'收藏攻略"以后做"……然后再没打开过',sc:{E:1,L:1}},
+  ]},
+  {g:5,scene:'打出漂亮成就/通关高难度关卡',txt:'达成的第一秒，你做的是——',opts:[
+    {t:'截图发朋友圈/群/B站，越多人看越好',sc:{C:2,S:1}},
+    {t:'自己爽一下，这是我的私人时刻',sc:{D:2,L:1}},
+    {t:'截图存档，偶尔自己翻',sc:{D:2}},
+    {t:'拉着朋友复盘：我是这样做到的',sc:{S:2,C:1}},
+  ]},
+  {g:5,scene:'游戏里有白金奖杯/全成就',txt:'你对全成就的态度是——',opts:[
+    {t:'玩就要玩全，白金是基本操作',sc:{A:2}},
+    {t:'看要求，不太麻烦的才搞',sc:{E:1}},
+    {t:'不感兴趣，成就是给别人看的',sc:{D:2,L:1}},
+    {t:'"联机成就"算了，其他的我搞',sc:{L:1,A:1},solo:true},
+  ]},
+  {g:5,scene:'有时间但不知道玩什么',txt:'你通常怎么决定接下来玩什么？',opts:[
+    {t:'看朋友在玩什么，跟着玩',sc:{S:2}},
+    {t:'翻库，点开一个落灰的老游戏',sc:{L:1,N:1}},
+    {t:'刷一下最近的好评新作评测',sc:{M:1}},
+    {t:'回去继续某个没通关的游戏',sc:{N:1,A:1}},
+  ]},
+  // G7 挫折反应
+  {g:6,scene:'崩溃局面：队友拉/Bug白打/被秒杀',txt:'你的反应是——',opts:[
+    {t:'当场骂出来，语音/打字直接发泄',sc:{A:2}},
+    {t:'截图发群/朋友圈吐槽',sc:{C:2}},
+    {t:'打一个"……"关游戏，独自消化',sc:{L:2}},
+    {t:'深呼一口气说"没事"然后继续',sc:{E:2}},
+  ]},
+  {g:6,scene:'因游戏发生矛盾：被坑/误解/甩锅',txt:'你的处理方式是——',opts:[
+    {t:'直接对线，当场说清楚',sc:{A:2}},
+    {t:'不说，拉黑/退队，眼不见心不烦',sc:{L:2}},
+    {t:'忍一忍算了，为个游戏不值得',sc:{E:2}},
+    {t:'找共同朋友来协调，不想正面冲',sc:{S:1,E:1}},
+  ]},
+  {g:6,scene:'喜欢的游戏要关服了',txt:'你的应对是——',opts:[
+    {t:'最后时刻疯狂上线，拿完所有能拿的',sc:{A:2,C:1}},
+    {t:'发帖/发群纪念，和玩过的人道别',sc:{C:2,S:1}},
+    {t:'默默记下这段回忆，不做特别的事',sc:{D:2,L:1}},
+    {t:'早就预料到了，游戏本来就会结束',sc:{E:2}},
+  ]},
+];
+
+const TYPES={
+  TANK:   {n:'人形自走坦克',   ico:'🛡️',co:'#378ADD',ref:'对标 ISTJ',
+    desc:'每局必选坦克，从不抱怨没人补刀。永远是群里第一个问"几点开打"然后准时上线等半小时的那个。输了默默承担，赢了把功劳推给队友，是游戏圈最被低估的 MVP。',
+    tags:['守序善良','从不甩锅','补刀机器','硬控爱好者'],
+    recs:[{ico:'🗡️',name:'《黑暗之魂》系列',why:'坚韧不屈，稳扎稳打，正是你的风格'},{ico:'🛡️',name:'《怪物猎人》',why:'长期坐庄守护队友，天生奶妈基因'},{ico:'⚔️',name:'《最终幻想XIV》',why:'团本文化契合，有队友依赖感的游戏'}]},
+  AFKer:  {n:'战略性挂机选手', ico:'💤',co:'#9b87ff',ref:'对标 INFP',
+    desc:'游戏内佛系，游戏外狂补攻略。下线后偷偷看三小时视频研究最优解，上线继续挂机。朋友都以为你不认真，其实你只是不想被打扰，独处时才是真正的你。',
+    tags:['表面佛系','内心极客','单机真香','氪金从不'],
+    recs:[{ico:'🌿',name:'《星露谷物语》',why:'慢节奏治愈，完美下班后的精神充电'},{ico:'🏃',name:'《哈迪斯》',why:'每次短局，随时可以放下，不焦虑'},{ico:'🔮',name:'《空洞骑士》',why:'安静探索，不依赖社交，沉浸感极强'}]},
+  CARRY:  {n:'强行 carry 狂魔',ico:'⚡',co:'#f0b429',ref:'对标 ENTJ',
+    desc:'永远觉得队友是累赘，自己能 1v5——实际上也确实能。赢了说是自己猛，输了说队友太菜。说话直接，目标清晰，是那种"不服来打"的游戏现实主义者。',
+    tags:['1v5信仰','大声开麦','永不认负','战绩截图党'],
+    recs:[{ico:'🏆',name:'《英雄联盟》排位',why:'天生 solo carry 基因，越压力越来劲'},{ico:'🔥',name:'《Apex英雄》',why:'高节奏竞技，展示个人操作的最佳舞台'},{ico:'⚔️',name:'《艾尔登法环》',why:'挑战自我极限，不靠任何人通关'}]},
+  LORE:   {n:'世界观百科全书', ico:'📜',co:'#38c9ae',ref:'对标 INFJ',
+    desc:'游戏里每个 NPC 的台词都记得，背景故事比官方 wiki 还了解。能说出最终 Boss 为啥变坏的完整家族史，甚至连地图犄角旮旯的壁画也要研究半小时。',
+    tags:['剧情沉浸','Wiki贡献者','支线必通','泪点极低'],
+    recs:[{ico:'📖',name:'《极乐迪斯科》',why:'对白密度极高，剧情深度无出其右'},{ico:'🌌',name:'《星球大战：旧共和国武士》',why:'叙事经典，每句台词值得反复品味'},{ico:'🏰',name:'《巫师3：狂猎》',why:'世界观构建顶级，支线比主线更精彩'}]},
+  META:   {n:'数值原教旨主义者',ico:'📊',co:'#47e094',ref:'对标 INTJ',
+    desc:'开服第一天就算好最优配置，版本更新第一时间读 patch notes。发言必以"数学上来说"开头，把游戏当数学题解，不强不玩，版本强就是正义。',
+    tags:['强度党','天赋计算器','版本预言家','看数据说话'],
+    recs:[{ico:'♟️',name:'《文明》系列',why:'策略深度无底，永远有最优解可以追求'},{ico:'📈',name:'《路径流放者》',why:'Build 体系极度复杂，数值党的天堂'},{ico:'🃏',name:'《杀戮尖塔》',why:'卡牌组合计算，每局都是数学实验'}]},
+  GANK:   {n:'社交刺客',       ico:'🗡️',co:'#ff6555',ref:'对标 ENTP',
+    desc:'平时话不多，专出其不意。在游戏里神出鬼没，在现实里把游戏当社交媒介。朋友觉得你神秘，其实你只是在暗中观察，等待最佳时机搞事情。',
+    tags:['偷鸡大师','游戏社交家','搞事体质','神秘莫测'],
+    recs:[{ico:'🎭',name:'《Among Us》',why:'社交推理天赋发挥空间极大'},{ico:'🌲',name:'《饥荒》多人版',why:'在团队中神出鬼没，信息差是你的武器'},{ico:'🎯',name:'《守望先锋》',why:'出奇制胜，gank 位选手的主场'}]},
+  BOAR:   {n:'野猪式推进器', ico:'🐗',co:'#f0b429',ref:'对标 ESTP',
+    desc:'管你什么战术，推就完了。队友还在开会你已经一路平推到家门口。过程不重要，结果说话，你的字典里没有"撤退"，只有"这波能打"。',
+    tags:['莽撞出奇迹','冲冲冲','不看教程','即兴发挥'],
+    recs:[{ico:'💣',name:'《使命召唤》',why:'快节奏，莽上去就是干，完美契合'},{ico:'🔫',name:'《无主之地》系列',why:'无脑突突突，带劲'},{ico:'🏎️',name:'《火箭联盟》',why:'即时反应取胜，不需要战术只需要本能'}]},
+  GHOST:  {n:'隐身观察员',    ico:'👻',co:'#8b7cf8',ref:'对标 ISTP',
+    desc:'游戏里神龙见首不见尾，队友都不知道你在哪。其实你一直在默默收割，只是从不开麦汇报。独自沉浸，独自清醒，是游戏圈里最酷的那个沉默者。',
+    tags:['独行侠','信息收集狂','从不开麦','低调高手'],
+    recs:[{ico:'🕵️',name:'《羞辱》系列',why:'潜行流的天堂，从不正面冲突'},{ico:'🌑',name:'《死亡搁浅》',why:'孤独旅程，沉默行动，恰好是你'},{ico:'🌲',name:'《荒野大镖客2》',why:'自己找乐子，随时消失在地图角落里'}]},
+  HEALER: {n:'被动 buff 来源',ico:'💚',co:'#47e094',ref:'对标 ISFJ',
+    desc:'永远在后面给队友续命，自己从不冲前。开黑群里负责整理时间、买零食和消解矛盾。游戏内奶妈，游戏外也是大家的情绪价值提供者。',
+    tags:['团队粘合剂','奶妈体质','从不甩锅','现实治疗师'],
+    recs:[{ico:'💊',name:'《守望先锋》治疗位',why:'天生奶妈命，队友都爱你'},{ico:'🧙',name:'《最终幻想XIV》',why:'团队副本文化，奶妈 always 被需要'},{ico:'🌿',name:'《动物森友会》',why:'给朋友送礼、维系群岛情感，完美契合'}]},
+  SPEEDRUN:{n:'速通人生玩家',  ico:'⏱️',co:'#ff6555',ref:'对标 ESTJ',
+    desc:'主线主线主线，支线都是浪费时间。周末两天通关一部游戏，然后去 B 站搜隐藏结局。对你来说，游戏是一道要解完的题，做完就是完成了。',
+    tags:['效率至上','主线速通','拒绝收集','睡前通关'],
+    recs:[{ico:'🚀',name:'《传送门》系列',why:'解谜高效，一气呵成，完美速通圣地'},{ico:'🏃',name:'《空洞骑士》速通路线',why:'学会路线后成就感极高'},{ico:'🎮',name:'《超级马里奥 奥德赛》',why:'主线流畅，跑图爽感一流'}]},
+  COSPLAY:{n:'捏脸捏到天黑',  ico:'🎭',co:'#38c9ae',ref:'对标 ESFP',
+    desc:'买游戏是为了捏脸系统。花三小时做角色，花二十分钟通主线。截图发朋友圈比打 Boss 更重要，你的游戏角色比你现实中的穿搭还精致。',
+    tags:['捏脸狂魔','截图收藏家','外观即正义','付费皮肤党'],
+    recs:[{ico:'👗',name:'《时装城》/ 换装类游戏',why:'外观系统是核心玩法，如鱼得水'},{ico:'⚔️',name:'《黑暗之魂》捏脸模式',why:'捏出完美角色然后顺手通关'},{ico:'🌸',name:'《原神》',why:'角色外观精致，截图社区活跃'}]},
+  WATCHER:{n:'云玩家首席观察员',ico:'🍿',co:'#9b87ff',ref:'对标 ESFJ',
+    desc:'游戏没玩过但剧情全知道。靠看直播和视频建立完整游戏宇宙观，偶尔下场亲自玩，通常三天弃坑。游戏对你是一种社交语言，不必亲自上手。',
+    tags:['云玩家精英','剧情百事通','弹幕社交家','主机落灰者'],
+    recs:[{ico:'📺',name:'游戏剧情合集视频',why:'本来就是你的主战场'},{ico:'🎮',name:'《底特律：变人》',why:'剧情向，可以当电影玩，门槛极低'},{ico:'🌊',name:'《奥伯拉丁号的回归》',why:'推理叙事，适合喜欢故事的你'}]},
+};
+
+// ── STATE ──
+let selEra=null,selPlats=[],answers={},curQ=0,resCode=null;
+let sc={S:0,L:0,A:0,E:0,N:0,M:0,C:0,D:0};
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ERA
+function initEra(){
+  const g=document.getElementById('era-list'); g.innerHTML='';
+  ERAS.forEach(e=>{
+    const c=document.createElement('div');
+    c.className='ecard'+(selEra===e.id?' sel':'');
+    c.innerHTML=`<span class="eem">${e.em}</span><div><div class="en">${e.name}</div><div class="es">${e.sub}</div></div><div class="eck">✓</div>`;
+    c.onclick=()=>{
+      selEra=e.id;
+      document.querySelectorAll('.ecard').forEach(x=>x.classList.remove('sel'));
+      c.classList.add('sel');
+      document.getElementById('btn-era').disabled=false;
+    };
+    g.appendChild(c);
+  });
+}
+
+// PLATFORM
+function initPlat(){
+  const g=document.getElementById('plat-grid'); g.innerHTML='';
+  PLATS.forEach(p=>{
+    const c=document.createElement('div');
+    c.className='pcard'+(selPlats.includes(p.id)?' sel':'');
+    c.style.setProperty('--cc',p.cc); c.style.setProperty('--gc',p.gc);
+    c.innerHTML=`<div class="pck">✓</div><span class="pico">${p.ico}</span><div class="pnm">${p.nm}</div><div class="pds">${p.ds}</div><div class="pex">${p.ex.map(x=>`<span class="pe">${x}</span>`).join('')}</div>`;
+    c.onclick=()=>{
+      const i=selPlats.indexOf(p.id);
+      if(i>-1){selPlats.splice(i,1);c.classList.remove('sel');}
+      else{selPlats.push(p.id);c.classList.add('sel');}
+    };
+    g.appendChild(c);
+  });
+}
+
+// QUIZ
+function startQuiz(){
+  sc={S:0,L:0,A:0,E:0,N:0,M:0,C:0,D:0};
+  selPlats.forEach(pid=>{
+    const p=PLATS.find(x=>x.id===pid);
+    if(p) Object.entries(p.tags).forEach(([k,v])=>{sc[k]=(sc[k]||0)+v;});
+  });
+  answers={}; curQ=0;
+  document.getElementById('qback').onclick=()=>{
+    if(curQ===0) go('s_plat'); else{curQ--;renderQ();}
+  };
+  renderQ(); go('s_quiz');
+}
+
+function renderQ(){
+  const q=QS[curQ];
+  const pct=Math.round(12+(curQ/QS.length)*88);
+  document.getElementById('bigprog').style.width=pct+'%';
+  document.getElementById('qpf').style.width=pct+'%';
+  document.getElementById('qlbl').textContent=`第 3 步 · 问题 ${curQ+1} / ${QS.length}`;
+  const nb=document.getElementById('qnext');
+  nb.textContent=curQ<QS.length-1?'下一题 →':'查看结果 →';
+  nb.disabled=answers[curQ]===undefined;
+
+  const grp=GROUPS[q.g];
+  document.getElementById('qbody').innerHTML=`
+    <div class="grp-banner"><span class="grp-ico">${grp.ico}</span><div><div class="grp-name">${grp.name}</div><div class="grp-sub">${grp.sub}</div></div></div>
+    <div class="qno"><span class="qno-num">${curQ+1} / ${QS.length}</span><span class="scene-tag">📍 ${q.scene}</span></div>
+    <div class="qtxt">${q.txt}</div>
+    <div class="qopts" id="opts"></div>
+  `;
+  const ct=document.getElementById('opts');
+  ['A','B','C','D'].forEach((k,i)=>{
+    if(!q.opts[i]) return;
+    const d=document.createElement('div');
+    d.className='qopt'+(q.opts[i].solo?' solo':'')+(answers[curQ]===i?' sel':'');
+    d.innerHTML=`<div class="ok">${k}</div><div class="ot">${q.opts[i].t}</div>`;
+    d.onclick=()=>{
+      document.querySelectorAll('.qopt').forEach(o=>o.classList.remove('sel'));
+      d.classList.add('sel'); answers[curQ]=i; nb.disabled=false;
+    };
+    ct.appendChild(d);
+  });
+}
+
+function nextQ(){
+  const i=answers[curQ]; if(i===undefined) return;
+  Object.entries(QS[curQ].opts[i].sc).forEach(([k,v])=>{sc[k]=(sc[k]||0)+v;});
+  if(curQ<QS.length-1){curQ++;renderQ();}
+  else showResult();
+}
+
+// RESULT
+function getType(){
+  const S=sc.S>=sc.L?'S':'L', A=sc.A>=sc.E?'A':'E', N=sc.N>=sc.M?'N':'M', C=sc.C>=sc.D?'C':'D';
+  const map={
+    'SANC':'CARRY','SAND':'HEALER','SAMC':'CARRY','SAMD':'TANK',
+    'SENC':'COSPLAY','SEND':'WATCHER','SEMC':'WATCHER','SEMD':'WATCHER',
+    'LANC':'LORE','LAND':'GHOST','LAMC':'META','LAMD':'META',
+    'LENC':'AFKer','LEND':'AFKer','LEMC':'SPEEDRUN','LEMD':'SPEEDRUN',
+  };
+  const key=S+A+N+C;
+  resCode=map[key]||'GHOST';
+  return {key,...TYPES[resCode]};
+}
+
+function showResult(){
+  const t=getType();
+  const usedP=PLATS.filter(p=>selPlats.includes(p.id));
+  const eraObj=ERAS.find(e=>e.id===selEra);
+  const dims=[
+    {a:'社交',b:'独狼',sa:sc.S,sb:sc.L,ca:'#8b7cf8',cb:'#38c9ae'},
+    {a:'激进',b:'佛系',sa:sc.A,sb:sc.E,ca:'#ff6555',cb:'#47e094'},
+    {a:'叙事',b:'数值',sa:sc.N,sb:sc.M,ca:'#f0b429',cb:'#38c9ae'},
+    {a:'传播',b:'沉浸',sa:sc.C,sb:sc.D,ca:'#ff6555',cb:'#8b7cf8'},
+  ];
+
+  document.getElementById('rhero').innerHTML=`
+    <span class="rico">${t.ico}</span>
+    <div class="rcode">GBTI™ · ${t.key}</div>
+    <div class="rname">${t.n}</div>
+    <p class="rdesc">${t.desc}</p>
+    <div class="rtraits">${t.tags.map(x=>`<span class="rt">${x}</span>`).join('')}</div>
+  `;
+
+  let b='';
+
+  // era + platform
+  b+=`<div class="rsec"><div class="rst">你的游戏背景</div><div>`;
+  if(eraObj) b+=`<span class="pill">${eraObj.em} ${eraObj.name.split('/')[0].trim()}</span>`;
+  usedP.forEach(p=>{ b+=`<span class="pill">${p.ico} ${p.nm}</span>`; });
+  b+=`</div></div>`;
+
+  // dims
+  b+=`<div class="rsec"><div class="rst">维度分析</div>`;
+  dims.forEach(d=>{
+    const tot=(d.sa+d.sb)||1, pa=Math.round(d.sa/tot*100);
+    b+=`<div class="drow"><div class="da">${d.a}</div><div class="dtr"><div style="width:${pa}%;background:${d.ca};height:100%"></div><div style="width:${100-pa}%;background:${d.cb};height:100%"></div></div><div class="db">${d.b}</div></div>`;
+  });
+  b+=`</div>`;
+
+  // recs
+  if(t.recs&&t.recs.length){
+    b+=`<div class="rsec"><div class="rst">适合你的游戏</div><div class="recs">`;
+    t.recs.forEach(r=>{ b+=`<div class="rec"><span class="rec-ico">${r.ico}</span><div><div class="rec-name">${r.name}</div><div class="rec-why">${r.why}</div></div></div>`; });
+    b+=`</div></div>`;
+  }
+
+  // mbti ref
+  b+=`<div class="rsec" style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">${t.ico}</span><div><div style="font-size:12px;color:var(--t2);margin-bottom:2px">${t.ref}</div><div style="font-size:11px;color:var(--t3)">游戏人格版改编，娱乐向，请勿对号入座</div></div></div>`;
+
+  // share
+  b+=`<div class="strip"><p>你是 <strong>${t.n}</strong>，${t.ref}<br>快分享给朋友，看看他们是哪种游戏人格！</p></div>`;
+
+  document.getElementById('rbody').innerHTML=b;
+  go('sr');
+}
+
+function shareResult(){
+  const t=resCode?TYPES[resCode]:null;
+  const text=t?`我在 GBTI™ 游戏人格测试里是「${t.n}」！${t.ref}，快来测测你是哪种玩家？`:'我刚做了 GBTI™ 游戏人格测试，快来试试！';
+  if(navigator.share){
+    navigator.share({title:'GBTI™ 游戏人格测试',text,url:window.location.href});
+  } else {
+    navigator.clipboard.writeText(text+'\n'+window.location.href)
+      .then(()=>alert('已复制到剪贴板，快分享给朋友！'))
+      .catch(()=>alert('长按复制链接分享给朋友吧！'));
+  }
+}
+
+function restart(){
+  selEra=null;selPlats=[];answers={};curQ=0;resCode=null;
+  sc={S:0,L:0,A:0,E:0,N:0,M:0,C:0,D:0};
+  initEra();initPlat();go('s0');
+}
+
+initEra(); initPlat();
+</script>
+</body>
+</html>
